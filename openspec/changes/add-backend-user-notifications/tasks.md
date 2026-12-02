@@ -2,16 +2,19 @@
 
 ## 1. Tooling
 
-- [ ] 1.1 Add the dev dependencies for PHPStan (with `saschaegerer/phpstan-typo3`) and php-cs-fixer through the
-  runner, and verify they install with `Build/Scripts/runTests.sh -s composerUpdate`
-- [ ] 1.2 Add the suites `unit`, `functional` (sqlite, mariadb, mysql, postgres), `phpstan`,
-  `phpstanGenerateBaseline`, `cgl`, `checkBom`, `checkExceptionCodes`, `checkTestMethodsPrefix` and
-  `checkIntegrityXliff` to `runTests.sh` with their configuration files, and verify each suite runs and fails on
-  a planted violation
+- [x] 1.1 Add the dev dependencies for PHPStan (with `phpstan/phpstan-phpunit`, as the core does;
+  `saschaegerer/phpstan-typo3` does not support v15 yet) and php-cs-fixer through the runner, and verify they
+  install with `Build/Scripts/runTests.sh -s composerUpdate`
+- [x] 1.2 Add the suites `unit`, `unitRandom`, `functional` (sqlite, mariadb, mysql, postgres), `phpstan`,
+  `phpstanGenerateBaseline`, `cgl`, `lintPhp`, `checkBom`, `checkExceptionCodes` and `composerValidate` to
+  `runTests.sh`, derived from the core runner, with their configuration files, and verify each suite runs and
+  fails on a planted violation
 - [ ] 1.3 Add the suites `npmInstall`, `lintJs` and `buildJs` with `Build/package.json` and `Build/tsconfig.json`
   for a `tsc` 1:1 build, and verify `buildJs` emits an empty build without errors
-- [ ] 1.4 Add a Playwright acceptance suite against a TYPO3 v15 instance built by the runner, and verify a
-  login smoke test passes
+- [x] 1.4 Add a Playwright acceptance suite (`e2e`, `e2e-prepare`) against a TYPO3 v15 composer instance built by
+  the runner, and verify the login and a backend smoke test pass
+- [ ] 1.5 Add the suites `checkTestMethodsPrefix` and `checkIntegrityXliff` from the core scripts, and verify each
+  fails on a planted violation
 
 ## 2. Storage and configuration
 

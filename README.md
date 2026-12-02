@@ -22,6 +22,22 @@ Concept phase. The concept is drafted in [Concept/](Concept/README.md); there is
 
 TYPO3 v15.
 
+## Development
+
+All tools run in containers through `Build/Scripts/runTests.sh`, derived from the runner of the TYPO3 core;
+neither PHP, Composer nor Node.js are needed on the host. Docker or Podman is.
+
+```bash
+Build/Scripts/runTests.sh -s composerInstall
+Build/Scripts/runTests.sh -s cgl -n
+Build/Scripts/runTests.sh -s phpstan
+Build/Scripts/runTests.sh -s unit
+Build/Scripts/runTests.sh -s functional -d postgres
+Build/Scripts/runTests.sh -s e2e
+```
+
+`Build/Scripts/runTests.sh -h` lists all suites and options.
+
 ## License
 
 GPL-2.0-or-later, see [LICENSE](LICENSE).

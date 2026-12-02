@@ -1,5 +1,7 @@
+/.Build/
 /.idea/
+/.php-cs-fixer.cache
+/Build/tests/playwright/.auth/
+/Build/tests/playwright/node_modules/
 /composer.lock
-/public/
 /var/
-/vendor/
