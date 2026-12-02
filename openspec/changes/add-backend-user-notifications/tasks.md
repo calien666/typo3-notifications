@@ -62,9 +62,9 @@
 
 ## 6. Delivery
 
-- [ ] 6.1 Implement the delivery middleware (design D5) with the conditional update and the session-stored toast,
+- [x] 6.1 Implement the delivery middleware (design D5) with the conditional update and the session-stored toast,
   and verify the delivery spec scenarios with functional tests, including AJAX requests and two parallel claims
-- [ ] 6.2 Set the `updateNotificationCenter` update signal when a request changes notifications of its own user,
+- [x] 6.2 Set the `updateNotificationCenter` update signal when a request changes notifications of its own user,
   and map it through the `updateSignalHook` to the JavaScript event, and verify the emitted markup with a
   functional test
 

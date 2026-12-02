@@ -16,5 +16,15 @@
         <source>Open</source>
       </segment>
     </unit>
+    <unit id="delivery.more.title">
+      <segment>
+        <source>Notifications</source>
+      </segment>
+    </unit>
+    <unit id="delivery.more.message">
+      <segment>
+        <source>%d more notifications are waiting in the notification center.</source>
+      </segment>
+    </unit>
   </file>
 </xliff>

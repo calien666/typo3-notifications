@@ -121,6 +121,10 @@ announcement across sessions and parallel requests (delivery spec).
 The toast's texts are translated with a `LanguageService` from
 `LanguageServiceFactory::createFromUserPreferences()` for the authenticated user.
 
+At most five notifications are announced with a toast each, the most recent first; the remaining ones are claimed
+as well and summarized in one toast (delivery spec). The middleware itself only hands the authenticated user to a
+stateless announcer service, which holds the logic and is tested directly.
+
 ### D6 Translation with `LanguageService::label()`
 
 Title and message are rendered with `LanguageService::label($reference, $arguments, default: $reference)`. It

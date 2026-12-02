@@ -19,6 +19,16 @@ not an AJAX request. The toast MUST show the translated title and message and th
 - **WHEN** the next request of user 3 is an AJAX request
 - **THEN** the notification is not announced with it, and stays new
 
+### Requirement: Many new notifications are summarized
+The system SHALL announce at most five new notifications of a request with a toast each, the most recent ones, and
+announce the remaining ones with a single toast naming their number and pointing to the notification center. All
+of them MUST count as announced.
+
+#### Scenario: Eight new notifications
+- **WHEN** user 3 has eight new notifications and opens a backend module
+- **THEN** five toasts show the five most recent notifications
+- **AND** one toast states that three more notifications are in the notification center
+
 ### Requirement: A notification is announced once
 The system SHALL mark a notification as delivered in the request that announces it, so that it is announced once,
 also with several sessions or parallel requests of the same user.

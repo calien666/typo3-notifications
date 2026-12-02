@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Calien\Notifications;
 
 use Calien\Notifications\Configuration\NotificationConfiguration;
+use Calien\Notifications\Delivery\NotificationCenterSignal;
 use Calien\Notifications\Event\BeforeNotificationIsSentEvent;
 use Calien\Notifications\Exception\MissingRecipientException;
 use Psr\Clock\ClockInterface;
@@ -24,6 +25,7 @@ final readonly class NotificationService
         private NotificationRepository $notificationRepository,
         private NotificationConfiguration $configuration,
         private ClockInterface $clock,
+        private NotificationCenterSignal $notificationCenterSignal,
     ) {}
 
     /**
@@ -49,6 +51,8 @@ final readonly class NotificationService
         $notification = $event->getNotification();
         $occurred = $this->clock->now()->getTimestamp();
         $expires = $occurred + ($notification->lifetime ?? $this->configuration->defaultLifetime);
-        return $this->notificationRepository->add($notification, $userIds, $occurred, $expires);
+        $uuids = $this->notificationRepository->add($notification, $userIds, $occurred, $expires);
+        $this->notificationCenterSignal->forUsers($userIds);
+        return $uuids;
     }
 }

@@ -36,6 +36,51 @@ final readonly class NotificationRepository
     }
 
     /**
+     * Unread notifications of the user that were not announced yet and have not expired, the most recent first.
+     *
+     * @return list<StoredNotification>
+     */
+    public function findUndelivered(int $userId, int $now): array
+    {
+        $queryBuilder = $this->connectionPool->getQueryBuilderForTable('tx_notifications_notification');
+        $result = $queryBuilder
+            ->select('*')
+            ->from('tx_notifications_notification')
+            ->where(
+                $queryBuilder->expr()->eq('userid', $queryBuilder->createNamedParameter($userId, Connection::PARAM_INT)),
+                $queryBuilder->expr()->eq('delivered', $queryBuilder->createNamedParameter(0, Connection::PARAM_INT)),
+                $queryBuilder->expr()->eq('read_time', $queryBuilder->createNamedParameter(0, Connection::PARAM_INT)),
+                $queryBuilder->expr()->gt('expires', $queryBuilder->createNamedParameter($now, Connection::PARAM_INT))
+            )
+            ->orderBy('occurred', 'DESC')
+            ->addOrderBy('uuid')
+            ->executeQuery();
+        $notifications = [];
+        while ($row = $result->fetchAssociative()) {
+            $notifications[] = $this->createFromRow($row);
+        }
+        return $notifications;
+    }
+
+    /**
+     * Marks the notification as announced, unless another request did so first.
+     *
+     * @return bool Whether this call marked it, and the caller announces it
+     */
+    public function claimDelivery(string $uuid, int $now): bool
+    {
+        $queryBuilder = $this->connectionPool->getQueryBuilderForTable('tx_notifications_notification');
+        return $queryBuilder
+            ->update('tx_notifications_notification')
+            ->set('delivered', $now, true, Connection::PARAM_INT)
+            ->where(
+                $queryBuilder->expr()->eq('uuid', $queryBuilder->createNamedParameter($uuid)),
+                $queryBuilder->expr()->eq('delivered', $queryBuilder->createNamedParameter(0, Connection::PARAM_INT))
+            )
+            ->executeStatement() === 1;
+    }
+
+    /**
      * Stores the notification for each user. With a key, a user's unread notification with the same key is updated
      * instead; see {@see self::merge()}.
      *
