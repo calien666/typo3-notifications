@@ -1,0 +1,10 @@
+<html xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers" data-namespace-typo3-fluid="true">
+<span class="toolbar-item-icon" title="{f:translate(key: 'notifications.messages:center.title')}" aria-hidden="true">
+    <core:icon identifier="actions-bell" size="small" alternativeMarkupIdentifier="inline"/>
+</span>
+<span class="toolbar-item-title">
+    <f:translate key="notifications.messages:center.title"/>
+</span>
+<span class="toolbar-item-badge badge badge-pill badge-danger{f:if(condition: '!{unread}', then: ' hidden')}" aria-hidden="true" data-notification-center-badge>{unread}</span>
+<span class="visually-hidden" data-notification-center-badge-label>{f:translate(key: 'notifications.messages:center.unread', arguments: '{0: unread}')}</span>
+</html>

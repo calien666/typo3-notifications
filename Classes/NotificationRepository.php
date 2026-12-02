@@ -80,6 +80,135 @@ final readonly class NotificationRepository
             ->executeStatement() === 1;
     }
 
+    public function countUnread(int $userId, int $now): int
+    {
+        $queryBuilder = $this->connectionPool->getQueryBuilderForTable('tx_notifications_notification');
+        return (int)$queryBuilder
+            ->count('uuid')
+            ->from('tx_notifications_notification')
+            ->where(
+                $queryBuilder->expr()->eq('userid', $queryBuilder->createNamedParameter($userId, Connection::PARAM_INT)),
+                $queryBuilder->expr()->eq('read_time', $queryBuilder->createNamedParameter(0, Connection::PARAM_INT)),
+                $queryBuilder->expr()->gt('expires', $queryBuilder->createNamedParameter($now, Connection::PARAM_INT))
+            )
+            ->executeQuery()
+            ->fetchOne();
+    }
+
+    /**
+     * Notifications of the user that have not expired, the most recent first. Pass the last notification of the
+     * previous page to get the next one.
+     *
+     * @return list<StoredNotification>
+     */
+    public function findPage(int $userId, int $now, int $limit, ?StoredNotification $after = null): array
+    {
+        $queryBuilder = $this->connectionPool->getQueryBuilderForTable('tx_notifications_notification');
+        $queryBuilder
+            ->select('*')
+            ->from('tx_notifications_notification')
+            ->where(
+                $queryBuilder->expr()->eq('userid', $queryBuilder->createNamedParameter($userId, Connection::PARAM_INT)),
+                $queryBuilder->expr()->gt('expires', $queryBuilder->createNamedParameter($now, Connection::PARAM_INT))
+            )
+            ->orderBy('occurred', 'DESC')
+            ->addOrderBy('uuid')
+            ->setMaxResults($limit);
+        if ($after !== null) {
+            $queryBuilder->andWhere(
+                $queryBuilder->expr()->or(
+                    $queryBuilder->expr()->lt('occurred', $queryBuilder->createNamedParameter($after->occurred, Connection::PARAM_INT)),
+                    $queryBuilder->expr()->and(
+                        $queryBuilder->expr()->eq('occurred', $queryBuilder->createNamedParameter($after->occurred, Connection::PARAM_INT)),
+                        $queryBuilder->expr()->gt('uuid', $queryBuilder->createNamedParameter($after->uuid))
+                    )
+                )
+            );
+        }
+        $result = $queryBuilder->executeQuery();
+        $notifications = [];
+        while ($row = $result->fetchAssociative()) {
+            $notifications[] = $this->createFromRow($row);
+        }
+        return $notifications;
+    }
+
+    /**
+     * Marks the notification read, or all unread notifications of the user with $uuid null. Reading releases the
+     * key of the notification, so the next occurrence creates a new one.
+     *
+     * @return int The number of notifications marked
+     */
+    public function markRead(int $userId, ?string $uuid, int $now): int
+    {
+        $queryBuilder = $this->connectionPool->getQueryBuilderForTable('tx_notifications_notification');
+        $queryBuilder
+            ->update('tx_notifications_notification')
+            ->set('read_time', $now, true, Connection::PARAM_INT)
+            ->set('dedup_open', null, true, Connection::PARAM_NULL)
+            ->where(
+                $queryBuilder->expr()->eq('userid', $queryBuilder->createNamedParameter($userId, Connection::PARAM_INT)),
+                $queryBuilder->expr()->eq('read_time', $queryBuilder->createNamedParameter(0, Connection::PARAM_INT))
+            );
+        if ($uuid !== null) {
+            $queryBuilder->andWhere($queryBuilder->expr()->eq('uuid', $queryBuilder->createNamedParameter($uuid)));
+        }
+        return $queryBuilder->executeStatement();
+    }
+
+    /**
+     * Marks a read notification unread again, without announcing it again. It takes its key back only when no
+     * other unread notification of the user holds it; otherwise it stays unread without merging later occurrences.
+     *
+     * @return bool Whether the notification exists for the user
+     */
+    public function markUnread(int $userId, string $uuid): bool
+    {
+        $notification = $this->findOneForUser($uuid, $userId);
+        if ($notification === null) {
+            return false;
+        }
+        if (!$notification->isRead()) {
+            return true;
+        }
+        $connection = $this->connectionPool->getConnectionForTable('tx_notifications_notification');
+        if ($notification->key !== '') {
+            $connection->beginTransaction();
+            try {
+                $connection->update(
+                    'tx_notifications_notification',
+                    ['read_time' => 0, 'dedup_open' => $notification->key],
+                    ['uuid' => $uuid, 'userid' => $userId]
+                );
+                $connection->commit();
+                return true;
+            } catch (UniqueConstraintViolationException) {
+                $connection->rollBack();
+            }
+        }
+        $connection->update('tx_notifications_notification', ['read_time' => 0], ['uuid' => $uuid, 'userid' => $userId]);
+        return true;
+    }
+
+    /**
+     * Deletes the notification, or all read notifications of the user with $uuid null.
+     *
+     * @return int The number of deleted notifications
+     */
+    public function delete(int $userId, ?string $uuid): int
+    {
+        $queryBuilder = $this->connectionPool->getQueryBuilderForTable('tx_notifications_notification');
+        $queryBuilder
+            ->delete('tx_notifications_notification')
+            ->where($queryBuilder->expr()->eq('userid', $queryBuilder->createNamedParameter($userId, Connection::PARAM_INT)));
+        if ($uuid !== null) {
+            $queryBuilder->andWhere($queryBuilder->expr()->eq('uuid', $queryBuilder->createNamedParameter($uuid)));
+        } else {
+            $queryBuilder->andWhere($queryBuilder->expr()->gt('read_time', $queryBuilder->createNamedParameter(0, Connection::PARAM_INT)));
+        }
+        return $queryBuilder->executeStatement();
+    }
+
     /**
      * Stores the notification for each user. With a key, a user's unread notification with the same key is updated
      * instead; see {@see self::merge()}.

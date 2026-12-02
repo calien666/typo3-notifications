@@ -70,12 +70,12 @@
 
 ## 7. Notification center backend
 
-- [ ] 7.1 Implement the AJAX controller and routes for list (cursor paging), count, mark and delete, restricted to
+- [x] 7.1 Implement the AJAX controller and routes for list (cursor paging), count, mark and delete, restricted to
   the current user, and verify every scenario of the center and lifecycle specs about lists, marking, deleting
   and foreign identifiers with functional tests
-- [ ] 7.2 Implement the `notifications_open` route that marks read and redirects to the action, and verify the
+- [x] 7.2 Implement the `notifications_open` route that marks read and redirects to the action, and verify the
   "Following the action marks read" scenario and the refusal for a foreign notification with functional tests
-- [ ] 7.3 Implement the toolbar item with the unread count, registered through the `backend.toolbar.item` tag,
+- [x] 7.3 Implement the toolbar item with the unread count, registered through the `backend.toolbar.item` tag,
   and verify with a functional test that it renders for a backend user and shows no count when nothing is unread
 
 ## 8. Notification center frontend

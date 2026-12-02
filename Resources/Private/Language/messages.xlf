@@ -26,5 +26,15 @@
         <source>%d more notifications are waiting in the notification center.</source>
       </segment>
     </unit>
+    <unit id="center.title">
+      <segment>
+        <source>Notifications</source>
+      </segment>
+    </unit>
+    <unit id="center.unread">
+      <segment>
+        <source>%d unread notifications</source>
+      </segment>
+    </unit>
   </file>
 </xliff>
