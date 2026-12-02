@@ -76,6 +76,20 @@ test.describe('notification center', () => {
     await expect(center(page).locator('[data-notification-center-empty]')).toHaveText('No notifications');
   });
 
+  test('sets the title apart from the message, read or unread', async ({ page }) => {
+    await notifications.send({ users: [admin], title: 'Import finished', message: 'All records were created.' });
+    await page.goto('');
+    await toolbarItem(page).click();
+
+    const fontWeight = (text: string) => entry(page, 'Import finished').getByText(text, { exact: true })
+      .evaluate((element) => Number.parseInt(getComputedStyle(element).fontWeight, 10));
+    expect(await fontWeight('Import finished')).toBeGreaterThan(await fontWeight('All records were created.'));
+
+    await entry(page, 'Import finished').getByRole('button', { name: 'Mark as read' }).click();
+    await expect(entry(page, 'Import finished').locator('[data-notification-unread]')).toHaveCount(0);
+    expect(await fontWeight('Import finished')).toBeGreaterThan(await fontWeight('All records were created.'));
+  });
+
   test('opens the action in the content area and marks the notification read', async ({ page }) => {
     await notifications.send({ users: [admin], title: 'Task failed', action: 'scheduler' });
     await page.goto('');

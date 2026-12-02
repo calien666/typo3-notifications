@@ -90,7 +90,10 @@ let NotificationCenterElement = class NotificationCenterElement extends LitEleme
         }
         return html `
       <ul class="list-unstyled m-0" data-notification-center-list>
-        ${this.notifications.map((notification) => this.renderNotification(notification))}
+        ${this.notifications.map((notification, index) => html `
+          ${index === 0 ? nothing : html `<li aria-hidden="true"><hr class="dropdown-divider"></li>`}
+          ${this.renderNotification(notification)}
+        `)}
       </ul>
       ${this.next === null ? nothing : html `
         <div class="dropdown-item-text text-center">
@@ -107,28 +110,26 @@ let NotificationCenterElement = class NotificationCenterElement extends LitEleme
             timeStyle: 'short',
         }).format(notification.occurred * 1000);
         return html `
-      <li class="dropdown-item-text border-start border-4 border-${severityClasses[notification.severity]} mb-1"
+      <li class="dropdown-item-text border-start border-4 border-${severityClasses[notification.severity]}"
           data-notification-uuid=${notification.uuid}
           data-notification-read=${notification.read ? '1' : '0'}>
-        <div class="d-flex align-items-start gap-2">
-          <div class="flex-grow-1">
-            <span class="visually-hidden">${labels.get('severity.' + notification.severity)}:</span>
-            ${notification.read ? nothing : html `<span class="badge text-bg-primary me-1" data-notification-unread>${labels.get('item.unread')}</span>`}
-            <strong class=${notification.read ? 'fw-normal' : ''}>${notification.title}</strong>
-            ${notification.message === '' ? nothing : html `<div>${notification.message}</div>`}
-            <small class="text-body-secondary">
-              ${notification.occurrences > 1
+        <span class="visually-hidden">${labels.get('severity.' + notification.severity)}:</span>
+        ${notification.read ? nothing : html `<span class="badge text-bg-primary me-1" data-notification-unread>${labels.get('item.unread')}</span>`}
+        <strong>${notification.title}</strong>
+        ${notification.message === '' ? nothing : html `<div>${notification.message}</div>`}
+        <small class="text-body-secondary">
+          ${notification.occurrences > 1
             ? labels.get('item.occurredRepeatedly', [notification.occurrences, occurred])
             : occurred}
-            </small>
-            ${notification.action === null ? nothing : html `
-              <div>
-                <a href=${notification.action.href} @click=${(event) => this.open(event, notification)}>
-                  ${notification.action.label}
-                </a>
-              </div>
-            `}
+        </small>
+        ${notification.action === null ? nothing : html `
+          <div>
+            <a href=${notification.action.href} @click=${(event) => this.open(event, notification)}>
+              ${notification.action.label}
+            </a>
           </div>
+        `}
+        <div class="mt-2">
           <div class="btn-group btn-group-sm">
             <button type="button" class="btn btn-default"
                     @click=${() => this.post('notifications_mark', { uuid: notification.uuid, read: notification.read ? '0' : '1' })}>
