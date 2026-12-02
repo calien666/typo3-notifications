@@ -216,6 +216,7 @@ installPlaywrightDependencies() {
 runPlaywright() {
     PLAYWRIGHT_INSTANCE=".Build/tests/playwright-composer"
     PLAYWRIGHT_DOCROOT="${ROOT_DIR}/${PLAYWRIGHT_INSTANCE}/public"
+    PLAYWRIGHT_HELPER_SECRET_FILE="${ROOT_DIR}/${PLAYWRIGHT_INSTANCE}/var/transient/notifications-test-helper.secret"
 
     if [ "${PLAYWRIGHT_USE_EXISTING_INSTANCE}x" = "x" ]; then
         rm -rf "${ROOT_DIR}/${PLAYWRIGHT_INSTANCE}" "${ROOT_DIR}/.Build/tests/playwright-reports" "${ROOT_DIR}/.Build/tests/playwright-results"
@@ -253,7 +254,7 @@ runPlaywright() {
     COMMAND=(npm "--prefix=${PLAYWRIGHT_PACKAGE}" run playwright:run -- "$@" ${PLAYWRIGHT_PROJECT})
 
     if [[ ${PLAYWRIGHT_PREPARE_ONLY} -eq 0 ]]; then
-        ${CONTAINER_BIN} run ${CONTAINER_COMMON_PARAMS} --name playwright-${SUFFIX} -e CHROME_SANDBOX=false -e CI=1 ${IMAGE_PLAYWRIGHT} "${COMMAND[@]}"
+        ${CONTAINER_BIN} run ${CONTAINER_COMMON_PARAMS} --name playwright-${SUFFIX} -e CHROME_SANDBOX=false -e CI=1 -e PLAYWRIGHT_HELPER_SECRET_FILE=${PLAYWRIGHT_HELPER_SECRET_FILE} ${IMAGE_PLAYWRIGHT} "${COMMAND[@]}"
         SUITE_EXIT_CODE=$?
         if [[ ${SUITE_EXIT_CODE} -ne 0 ]]; then
             dumpWebContainerLogs "${ROOT_DIR}/${PLAYWRIGHT_INSTANCE}/var/log"
@@ -267,7 +268,7 @@ runPlaywright() {
         echo
         echo -e "(Press \033[31mControl-C\033[0m to quit, \033[32mEnter\033[0m to run tests in container)"
         while read -r _; do
-            ${CONTAINER_BIN} run ${CONTAINER_COMMON_PARAMS} --name playwright-${SUFFIX} -e CHROME_SANDBOX=false -e CI=1 ${IMAGE_PLAYWRIGHT} "${COMMAND[@]}"
+            ${CONTAINER_BIN} run ${CONTAINER_COMMON_PARAMS} --name playwright-${SUFFIX} -e CHROME_SANDBOX=false -e CI=1 -e PLAYWRIGHT_HELPER_SECRET_FILE=${PLAYWRIGHT_HELPER_SECRET_FILE} ${IMAGE_PLAYWRIGHT} "${COMMAND[@]}"
             SUITE_EXIT_CODE=$?
             echo
             echo -e "(Press \033[31mControl-C\033[0m to quit, \033[32mEnter\033[0m to re-run tests in container)"

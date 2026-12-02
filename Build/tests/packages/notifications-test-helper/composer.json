@@ -1,0 +1,23 @@
+{
+  "name": "calien/notifications-test-helper",
+  "type": "typo3-cms-extension",
+  "description": "Acceptance test helper of calien/notifications: sends notifications on request. Never install it anywhere else.",
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "calien/notifications": "@dev"
+  },
+  "autoload": {
+    "psr-4": {
+      "Calien\\NotificationsTestHelper\\": "Classes/"
+    }
+  },
+  "extra": {
+    "typo3/cms": {
+      "extension-key": "notifications_test_helper",
+      "version": "0.1.0",
+      "Package": {
+        "providesPackages": {}
+      }
+    }
+  }
+}

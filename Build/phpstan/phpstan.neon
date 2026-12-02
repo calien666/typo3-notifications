@@ -16,6 +16,7 @@ parameters:
   paths:
     - ../../Build/php-cs-fixer
     - ../../Build/phpstan
+    - ../../Build/tests/packages
     - ../../Classes
     - ../../Configuration
     - ../../Tests

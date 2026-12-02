@@ -34,6 +34,13 @@ cat > composer.json <<EOF
     "repositories": [
         {
             "type": "path",
+            "url": "${RELATIVE_ROOT}/Build/tests/packages/*",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
             "url": "${RELATIVE_ROOT}",
             "options": {
                 "symlink": true
@@ -89,6 +96,7 @@ composer require \
     --no-interaction \
     --optimize-autoloader \
     calien/notifications:@dev \
+    calien/notifications-test-helper:@dev \
     typo3/cms-backend:15.0.x-dev \
     typo3/cms-core:15.0.x-dev \
     typo3/cms-extbase:15.0.x-dev \
@@ -107,6 +115,12 @@ vendor/bin/typo3 setup --force --no-interaction
 
 # Fail early when the extension is not active in the instance.
 vendor/bin/typo3 extension:list | grep -q ' notifications '
+
+# Secret of the test helper's endpoint, which is reachable from the host. The Playwright helper reads the same
+# file and sends it with every request.
+mkdir -p var/transient/
+php -r 'echo bin2hex(random_bytes(32));' > var/transient/notifications-test-helper.secret
+chmod 600 var/transient/notifications-test-helper.secret
 
 # Create favicon.ico to suppress potential javascript errors in console
 ln -snf ../vendor/typo3/cms-backend/Resources/Public/Icons/favicon.ico public/favicon.ico
