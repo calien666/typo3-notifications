@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Calien\Notifications;
 
+use Calien\Notifications\Exception\MergeFailedException;
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Symfony\Component\Uid\Uuid;
 use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
@@ -18,8 +20,11 @@ final readonly class NotificationRepository
     ) {}
 
     /**
+     * Stores the notification for each user. With a key, a user's unread notification with the same key is updated
+     * instead; see {@see self::merge()}.
+     *
      * @param list<int> $userIds
-     * @return list<string> The uuids of the stored notifications
+     * @return list<string> The uuids of the stored or updated notifications
      */
     public function add(Notification $notification, array $userIds, int $occurred, int $expires): array
     {
@@ -27,31 +32,115 @@ final readonly class NotificationRepository
         return $connection->transactional(function (Connection $connection) use ($notification, $userIds, $occurred, $expires): array {
             $uuids = [];
             foreach ($userIds as $userId) {
-                $uuid = (string)Uuid::v4();
-                $connection->insert(
-                    'tx_notifications_notification',
-                    [
-                        'uuid' => $uuid,
-                        'userid' => $userId,
-                        'severity' => $notification->severity->value,
-                        'title' => $notification->title,
-                        'message' => $notification->message,
-                        'arguments' => json_encode($notification->arguments, JSON_THROW_ON_ERROR),
-                        'action_route' => $notification->action->route ?? '',
-                        'action_arguments' => json_encode($notification->action->parameters ?? [], JSON_THROW_ON_ERROR | JSON_FORCE_OBJECT),
-                        'action_label' => $notification->action->label ?? '',
-                        'origin' => $notification->origin,
-                        'dedup_key' => $notification->key,
-                        'dedup_open' => $notification->key !== '' ? $notification->key : null,
-                        'occurrences' => 1,
-                        'created' => $occurred,
-                        'occurred' => $occurred,
-                        'expires' => $expires,
-                    ]
-                );
-                $uuids[] = $uuid;
+                $uuids[] = $notification->key === ''
+                    ? $this->insert($connection, $notification, $userId, $occurred, $expires)
+                    : $this->insertOrMerge($connection, $notification, $userId, $occurred, $expires);
             }
             return $uuids;
         });
+    }
+
+    /**
+     * The unique index on the user and the key of unread notifications decides between insert and merge, so two
+     * processes sending the same key at the same time still leave a single unread notification.
+     */
+    private function insertOrMerge(Connection $connection, Notification $notification, int $userId, int $occurred, int $expires): string
+    {
+        for ($attempt = 0; $attempt < 3; $attempt++) {
+            // A nested transaction is a savepoint: a failed insert must not abort the outer transaction (PostgreSQL)
+            $connection->beginTransaction();
+            try {
+                $uuid = $this->insert($connection, $notification, $userId, $occurred, $expires);
+                $connection->commit();
+                return $uuid;
+            } catch (UniqueConstraintViolationException) {
+                $connection->rollBack();
+            }
+            $uuid = $this->merge($connection, $notification, $userId, $occurred, $expires);
+            if ($uuid !== null) {
+                return $uuid;
+            }
+        }
+        throw new MergeFailedException(
+            sprintf('The notification with key "%s" for user %d could neither be stored nor merged.', $notification->key, $userId),
+            1796204272
+        );
+    }
+
+    /**
+     * Updates the user's unread notification with the key to the latest content and counts the occurrence. A raised
+     * severity resets the delivery, so the notification is announced again.
+     *
+     * @return string|null The uuid, or null when the notification was read or deleted in the meantime
+     */
+    private function merge(Connection $connection, Notification $notification, int $userId, int $occurred, int $expires): ?string
+    {
+        $queryBuilder = $connection->createQueryBuilder();
+        $stored = $queryBuilder
+            ->select('uuid', 'severity')
+            ->from('tx_notifications_notification')
+            ->where(
+                $queryBuilder->expr()->eq('userid', $queryBuilder->createNamedParameter($userId, Connection::PARAM_INT)),
+                $queryBuilder->expr()->eq('dedup_open', $queryBuilder->createNamedParameter($notification->key))
+            )
+            ->executeQuery()
+            ->fetchAssociative();
+        if ($stored === false) {
+            return null;
+        }
+        $queryBuilder = $connection->createQueryBuilder();
+        $queryBuilder
+            ->update('tx_notifications_notification')
+            ->set('severity', $notification->severity->value, true, Connection::PARAM_INT)
+            ->set('title', $notification->title)
+            ->set('message', $notification->message)
+            ->set('arguments', json_encode($notification->arguments, JSON_THROW_ON_ERROR))
+            ->set('action_route', $notification->action->route ?? '')
+            ->set('action_arguments', $this->encodeActionArguments($notification))
+            ->set('action_label', $notification->action->label ?? '')
+            ->set('origin', $notification->origin)
+            ->set('occurrences', $queryBuilder->quoteIdentifier('occurrences') . ' + 1', false)
+            ->set('occurred', $occurred, true, Connection::PARAM_INT)
+            ->set('expires', $expires, true, Connection::PARAM_INT)
+            ->where(
+                $queryBuilder->expr()->eq('uuid', $queryBuilder->createNamedParameter($stored['uuid'])),
+                $queryBuilder->expr()->eq('dedup_open', $queryBuilder->createNamedParameter($notification->key))
+            );
+        if ($notification->severity->value > (int)$stored['severity']) {
+            $queryBuilder->set('delivered', 0, true, Connection::PARAM_INT);
+        }
+        return $queryBuilder->executeStatement() === 1 ? (string)$stored['uuid'] : null;
+    }
+
+    private function insert(Connection $connection, Notification $notification, int $userId, int $occurred, int $expires): string
+    {
+        $uuid = (string)Uuid::v4();
+        $connection->insert(
+            'tx_notifications_notification',
+            [
+                'uuid' => $uuid,
+                'userid' => $userId,
+                'severity' => $notification->severity->value,
+                'title' => $notification->title,
+                'message' => $notification->message,
+                'arguments' => json_encode($notification->arguments, JSON_THROW_ON_ERROR),
+                'action_route' => $notification->action->route ?? '',
+                'action_arguments' => $this->encodeActionArguments($notification),
+                'action_label' => $notification->action->label ?? '',
+                'origin' => $notification->origin,
+                'dedup_key' => $notification->key,
+                'dedup_open' => $notification->key !== '' ? $notification->key : null,
+                'occurrences' => 1,
+                'created' => $occurred,
+                'occurred' => $occurred,
+                'expires' => $expires,
+            ]
+        );
+        return $uuid;
+    }
+
+    private function encodeActionArguments(Notification $notification): string
+    {
+        return json_encode($notification->action->parameters ?? [], JSON_THROW_ON_ERROR | JSON_FORCE_OBJECT);
     }
 }

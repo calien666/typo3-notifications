@@ -41,12 +41,12 @@
 
 ## 4. Deduplication
 
-- [ ] 4.1 Implement insert-or-merge on the unique index (design D4), including occurrence count, last occurrence,
+- [x] 4.1 Implement insert-or-merge on the unique index (design D4), including occurrence count, last occurrence,
   expiry and re-announcement on a raised severity, and verify every scenario of the deduplication spec with
   functional tests on sqlite and postgres
-- [ ] 4.2 Verify with a functional test that a second insert of the same unread key for the same user is merged
+- [x] 4.2 Verify with a functional test that a second insert of the same unread key for the same user is merged
   through the constraint violation path, on mariadb and mysql as well
-- [ ] 4.3 Document keys and their behaviour in `DEVELOPER.md`, and verify the example key format matches the
+- [x] 4.3 Document keys and their behaviour in `DEVELOPER.md`, and verify the example key format matches the
   validation
 
 ## 5. Content rendering

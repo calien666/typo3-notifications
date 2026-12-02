@@ -61,6 +61,23 @@ who reads them. Text that is no label reference is shown as it is.
 An invalid notification throws an exception extending `Calien\Notifications\Exception\NotificationException`, and
 nothing is stored.
 
+## Repeated notifications: the key
+
+A sender that can repeat itself, such as a task failing every five minutes, passes a `key`. When the recipient
+still has an unread notification with the same key, no new notification is stored. The unread one is updated
+instead:
+
+- title, message, arguments, severity, action and origin are replaced by those of the latest occurrence,
+- the occurrences are counted, and the time of the last one is recorded; the time of the first one is kept,
+- the lifetime is counted from the last occurrence,
+- no new toast is shown, unless the new severity is higher than the stored one.
+
+Once the user has read or deleted the notification, the next occurrence creates a new one. Keys are compared per
+recipient, and also hold when several processes send the same key at the same time. Choose a key that names what
+happened, not when, for example `my_extension.api_unreachable` or `my_extension.import.42`.
+
+`notify()` returns the uuid of the updated notification for a merged recipient.
+
 ## Recipients
 
 | Recipients | Resolved to |
