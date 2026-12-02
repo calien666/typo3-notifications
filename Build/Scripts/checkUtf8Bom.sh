@@ -16,6 +16,7 @@ FILES=`find . -type f \
     ! -path "./.idea/*" \
     ! -path "./var/*" \
     ! -path "./Build/tests/playwright/node_modules/*" \
+    ! -path "./Build/node_modules/*" \
     -print0 | xargs -0 -r -n1 -P8 file {} | grep -E 'UTF-8 Unicode \(with BOM\)|UTF-8 \(with BOM\)'`
 
 if [ -n "${FILES}" ]; then

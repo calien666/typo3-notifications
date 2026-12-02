@@ -1,0 +1,19 @@
+{
+	"compilerOptions": {
+		"target": "es2022",
+		"module": "es2022",
+		"moduleResolution": "bundler",
+		"lib": ["es2022", "dom", "dom.iterable"],
+		"strict": true,
+		"noImplicitOverride": true,
+		"useDefineForClassFields": false,
+		"experimentalDecorators": true,
+		"skipLibCheck": true,
+		"rootDir": "Sources/TypeScript/notifications",
+		"outDir": "../Resources/Public/JavaScript"
+	},
+	"include": [
+		"Sources/TypeScript/**/*.ts",
+		"types/**/*.d.ts"
+	]
+}

@@ -1,7 +1,8 @@
 /.Build/
-/.idea/
-/.php-cs-fixer.cache
+/Build/node_modules/
 /Build/tests/playwright/.auth/
 /Build/tests/playwright/node_modules/
 /composer.lock
+/.idea/
+/.php-cs-fixer.cache
 /var/

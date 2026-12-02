@@ -288,6 +288,7 @@ Options:
     -s <...>
         Specifies which test suite to run
             - cgl: check and fix the code style of all PHP files
+            - buildJs: compile the TypeScript sources into Resources/Public/JavaScript
             - checkBom: check UTF-8 files do not contain BOM
             - checkExceptionCodes: find duplicate exception codes, and exceptions without code
             - checkIntegrityXliff: check the XLIFF label files for validity
@@ -303,7 +304,10 @@ Options:
             - e2e-prepare: build the instance and start the web server only, for manual testing,
               then run the tests on demand
             - functional: PHP functional tests
+            - lintJs: lint and type check the TypeScript sources
             - lintPhp: PHP linting
+            - npm: "npm" in Build/ with all remaining arguments dispatched
+            - npmInstall: "npm ci" in Build/
             - phpstan: PHPStan static analysis
             - phpstanGenerateBaseline: regenerate the PHPStan baseline
             - unit (default): PHP unit tests
@@ -534,6 +538,7 @@ fi
 
 IMAGE_APACHE="ghcr.io/typo3/core-testing-apache24:1.7"
 IMAGE_PHP="ghcr.io/typo3/core-testing-$(echo "php${PHP_VERSION}" | sed -e 's/\.//'):$(getPhpImageVersion $PHP_VERSION)"
+IMAGE_NODEJS="ghcr.io/typo3/core-testing-nodejs24:1.1"
 IMAGE_NODEJS_CHROME="ghcr.io/typo3/core-testing-nodejs24-chrome:1.1"
 # Keep the Playwright version in sync with Build/tests/playwright/package.json
 IMAGE_PLAYWRIGHT="mcr.microsoft.com/playwright:v1.56.1-noble"
@@ -677,8 +682,27 @@ case ${TEST_SUITE} in
                 ;;
         esac
         ;;
+    buildJs)
+        COMMAND="[ -e node_modules/.bin/tsc ] || npm ci || exit 1; npm run build"
+        ${CONTAINER_BIN} run ${CONTAINER_COMMON_PARAMS} -w ${ROOT_DIR}/Build -e HOME=${ROOT_DIR}/.Build/.cache --name build-js-${SUFFIX} ${IMAGE_NODEJS} /bin/sh -c "${COMMAND}"
+        SUITE_EXIT_CODE=$?
+        ;;
+    lintJs)
+        COMMAND="[ -e node_modules/.bin/eslint ] || npm ci || exit 1; npm run lint"
+        ${CONTAINER_BIN} run ${CONTAINER_COMMON_PARAMS} -w ${ROOT_DIR}/Build -e HOME=${ROOT_DIR}/.Build/.cache --name lint-js-${SUFFIX} ${IMAGE_NODEJS} /bin/sh -c "${COMMAND}"
+        SUITE_EXIT_CODE=$?
+        ;;
+    npm)
+        COMMAND=(npm "$@")
+        ${CONTAINER_BIN} run ${CONTAINER_COMMON_PARAMS} -w ${ROOT_DIR}/Build -e HOME=${ROOT_DIR}/.Build/.cache --name npm-${SUFFIX} ${IMAGE_NODEJS} "${COMMAND[@]}"
+        SUITE_EXIT_CODE=$?
+        ;;
+    npmInstall)
+        ${CONTAINER_BIN} run ${CONTAINER_COMMON_PARAMS} -w ${ROOT_DIR}/Build -e HOME=${ROOT_DIR}/.Build/.cache --name npm-install-${SUFFIX} ${IMAGE_NODEJS} npm ci
+        SUITE_EXIT_CODE=$?
+        ;;
     lintPhp)
-        COMMAND="php -v | grep '^PHP'; find . -name \\*.php ! -path './.Build/*' ! -path './var/*' ! -path './Build/tests/playwright/node_modules/*' -print0 | xargs -0 -r -n1 -P"'$(nproc 2>/dev/null || echo 4)'" php -dxdebug.mode=off -l >/dev/null"
+        COMMAND="php -v | grep '^PHP'; find . -name \\*.php ! -path './.Build/*' ! -path './var/*' ! -path './Build/tests/playwright/node_modules/*' ! -path './Build/node_modules/*' -print0 | xargs -0 -r -n1 -P"'$(nproc 2>/dev/null || echo 4)'" php -dxdebug.mode=off -l >/dev/null"
         ${CONTAINER_BIN} run ${CONTAINER_COMMON_PARAMS} --name lint-php-${SUFFIX} ${IMAGE_PHP} /bin/sh -c "${COMMAND}"
         SUITE_EXIT_CODE=$?
         ;;

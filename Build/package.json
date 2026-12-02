@@ -1,0 +1,16 @@
+{
+	"name": "calien-notifications-build",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"build": "node build.mjs",
+		"lint": "eslint Sources && tsc --noEmit"
+	},
+	"devDependencies": {
+		"@eslint/js": "^9.39.0",
+		"eslint": "^9.39.0",
+		"lit": "~3.2.0",
+		"typescript": "~5.9.0",
+		"typescript-eslint": "^8.47.0"
+	}
+}
