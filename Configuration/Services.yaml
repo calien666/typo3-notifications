@@ -1,0 +1,11 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  Calien\Notifications\:
+    resource: '../Classes/*'
+
+  Calien\Notifications\Configuration\NotificationConfiguration:
+    factory: ['@Calien\Notifications\Configuration\NotificationConfigurationFactory', 'create']

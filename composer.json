@@ -78,5 +78,15 @@
     "psr-4": {
       "Calien\\Notifications\\Tests\\": "Tests/"
     }
-  }
+  },
+  "suggest": {
+    "typo3/cms-scheduler": "Removes expired notifications with the table garbage collection task"
+  },
+  "authors": [
+    {
+      "name": "Markus Hofmann",
+      "email": "typo3@calien.de",
+      "role": "Developer"
+    }
+  ]
 }

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en">
+  <file id="f1">
+    <unit id="config.lifetime">
+      <segment>
+        <source>Lifetime of a notification in days, counted from its last occurrence, read or not</source>
+      </segment>
+    </unit>
+    <unit id="config.refreshInterval">
+      <segment>
+        <source>Interval in seconds at which an open backend refreshes the unread count (minimum 30)</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

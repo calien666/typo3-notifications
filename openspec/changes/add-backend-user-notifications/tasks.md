@@ -18,11 +18,11 @@
 
 ## 2. Storage and configuration
 
-- [ ] 2.1 Declare `tx_notifications_notification` in `ext_tables.sql` with the columns and indexes of design D2,
+- [x] 2.1 Declare `tx_notifications_notification` in `ext_tables.sql` with the columns and indexes of design D2,
   and verify with a functional test that the table and its unique index `(userid, dedup_open)` exist
-- [ ] 2.2 Add `ext_conf_template.txt` with lifetime (days, default 30) and refresh interval (seconds, default
+- [x] 2.2 Add `ext_conf_template.txt` with lifetime (days, default 30) and refresh interval (seconds, default
   300), the readonly configuration object and its factory, and verify defaults and custom values with unit tests
-- [ ] 2.3 Add `composer.json` metadata (`suggest` for `typo3/cms-scheduler`) and document installation and
+- [x] 2.3 Add `composer.json` metadata (`suggest` for `typo3/cms-scheduler`) and document installation and
   configuration in `INTEGRATOR.md`, and verify `composer validate` passes through the runner
 
 ## 3. Sending
