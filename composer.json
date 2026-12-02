@@ -1,0 +1,39 @@
+{
+  "require-dev": {
+    "typo3/testing-framework": "10.x-dev"
+  },
+  "require": {
+    "typo3/cms-core": "15.0.x-dev",
+    "typo3/cms-backend": "15.0.x-dev"
+  },
+  "config": {
+    "sort-packages": true,
+    "allow-plugins": {
+      "typo3/class-alias-loader": true,
+      "typo3/cms-composer-installers": true
+    }
+  },
+  "name": "calien/notifications",
+  "type": "typo3-cms-extension",
+  "description": "Persistent notifications for TYPO3 backend users, with a notification center",
+  "license": [
+    "GPL-2.0-or-later"
+  ],
+  "minimum-stability": "dev",
+  "prefer-stable": true,
+  "extra": {
+    "typo3/cms": {
+      "extension-key": "notifications"
+    }
+  },
+  "autoload": {
+    "psr-4": {
+      "Calien\\Notifications\\": "Classes/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Calien\\Notifications\\Tests\\": "Tests/"
+    }
+  }
+}
