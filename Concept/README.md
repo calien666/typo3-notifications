@@ -224,8 +224,9 @@ placeholders. Text that is no label reference is shown as it is.
 
 ## 13. Open questions
 
-- Which messages of the core itself should become notifications, and which existing ones (e.g. parts of the
-  System Information item) should move?
+- Which messages of the core itself become notifications is for the core to decide, once the feature is
+  accepted and its implementation starts. As input, [Candidates.md](Candidates.md) lists places in the
+  TYPO3 v15 core where a notification could be added.
 
 ## 14. Deferred
 
@@ -240,3 +241,8 @@ Ideas beyond the first version, not part of the prototype.
 
 - **Workspace change hint:** when an action leads into a workspace other than the one the user is working in,
   the user is told that following the link changes their workspace.
+- **E-mail recipients as backend users:** where the core names recipients by e-mail address (e.g. the link
+  validator task, the system status task, `BE.warning_email_addr`), two steps are possible:
+  - Match an address to the backend user with that e-mail address, so that user gets the notification as well.
+  - Replace address settings by settings naming backend users or groups. The e-mail is then sent to the address
+    in the user's record, so recipients are maintained in one place for both channels.
