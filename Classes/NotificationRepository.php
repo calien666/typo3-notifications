@@ -209,6 +209,12 @@ final readonly class NotificationRepository
         return $queryBuilder->executeStatement();
     }
 
+    public function deleteAllOfUser(int $userId): void
+    {
+        $this->connectionPool->getConnectionForTable('tx_notifications_notification')
+            ->delete('tx_notifications_notification', ['userid' => $userId]);
+    }
+
     /**
      * Stores the notification for each user. With a key, a user's unread notification with the same key is updated
      * instead; see {@see self::merge()}.

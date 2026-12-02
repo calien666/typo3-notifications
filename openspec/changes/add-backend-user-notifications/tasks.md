@@ -92,14 +92,14 @@
 
 ## 9. Lifecycle
 
-- [ ] 9.1 Filter expired notifications in every read, count and delivery query, and verify the "Expired
+- [x] 9.1 Filter expired notifications in every read, count and delivery query, and verify the "Expired
   notifications are not shown" scenario with functional tests
-- [ ] 9.2 Register the table in the table garbage collection task with `expireField` through a guarded TCA
+- [x] 9.2 Register the table in the table garbage collection task with `expireField` through a guarded TCA
   override, and verify with a functional test that the task removes expired rows and that the extension works
   without the scheduler installed
-- [ ] 9.3 Remove notifications of deleted backend users through the DataHandler hook, and verify the "User
+- [x] 9.3 Remove notifications of deleted backend users through the DataHandler hook, and verify the "User
   deleted" scenario with a functional test
-- [ ] 9.4 Document expiry, cleanup and the data protection notes in `INTEGRATOR.md`, and verify the documented
+- [x] 9.4 Document expiry, cleanup and the data protection notes in `INTEGRATOR.md`, and verify the documented
   configuration keys exist in `ext_conf_template.txt`
 
 ## 10. Integration

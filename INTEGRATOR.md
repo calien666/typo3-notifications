@@ -26,3 +26,21 @@ The settings are found in the Install Tool under **Settings > Extension Configur
 | `refreshInterval` | `300` | Seconds after which an open backend refreshes the unread count, so notifications sent from the command line or a worker appear without a page load. The minimum is 30. |
 
 Invalid values, such as zero or text, fall back to the default.
+
+## Expiry and cleanup
+
+Every notification expires after its lifetime, counted from its last occurrence, read or not. Expired notifications
+are never shown, counted or announced.
+
+To remove them from the table, set up the scheduler task **Table garbage collection** for the table
+`tx_notifications_notification`, or for all tables. The extension registers the table with the task; its `expires`
+column decides what is removed, so the task's number of days has no effect on it.
+
+When a backend user is deleted in the backend, their notifications are removed at once. Users removed from the
+database directly keep their notifications until those expire, without anyone being able to see them.
+
+## Data protection
+
+Notifications can contain personal data, such as names of records or users a sender mentions. They are only shown
+to their recipient, administrators included, and users can delete their own at any time. Choose the lifetime to
+fit your data protection rules; the default is 30 days after the last occurrence.
