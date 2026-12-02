@@ -293,6 +293,7 @@ Options:
             - checkBom: check UTF-8 files do not contain BOM
             - checkExceptionCodes: find duplicate exception codes, and exceptions without code
             - checkIntegrityXliff: check the XLIFF label files for validity
+            - checkTestMethodsPrefix: check that no test method starts with "test"
             - clean: clean up cache and testing related files and folders
             - cleanCache: clean up cache related files and folders
             - cleanTests: clean up testing related files and folders
@@ -606,6 +607,10 @@ case ${TEST_SUITE} in
         ;;
     checkBom)
         ${CONTAINER_BIN} run ${CONTAINER_COMMON_PARAMS} --name check-utf8bom-${SUFFIX} ${IMAGE_PHP} Build/Scripts/checkUtf8Bom.sh
+        SUITE_EXIT_CODE=$?
+        ;;
+    checkTestMethodsPrefix)
+        ${CONTAINER_BIN} run ${CONTAINER_COMMON_PARAMS} --name check-test-methods-prefix-${SUFFIX} ${IMAGE_PHP} php -dxdebug.mode=off Build/Scripts/testMethodPrefixChecker.php
         SUITE_EXIT_CODE=$?
         ;;
     checkIntegrityXliff)

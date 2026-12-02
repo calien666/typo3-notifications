@@ -13,7 +13,7 @@
   for a `tsc` 1:1 build, and verify `buildJs` emits an empty build without errors
 - [x] 1.4 Add a Playwright acceptance suite (`e2e`, `e2e-prepare`) against a TYPO3 v15 composer instance built by
   the runner, and verify the login and a backend smoke test pass
-- [ ] 1.5 Add the suites `checkTestMethodsPrefix` and `checkIntegrityXliff` from the core scripts, and verify each
+- [x] 1.5 Add the suites `checkTestMethodsPrefix` and `checkIntegrityXliff` from the core scripts, and verify each
   fails on a planted violation
 
 ## 2. Storage and configuration
