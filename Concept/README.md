@@ -214,7 +214,7 @@ placeholders. Text that is no label reference is shown as it is.
 | `sys_log` | Unchanged, and still written. It records what happened; a notification is an additional, visible level addressed to a person, and may link to the log. |
 | Message bus | The main sender: handlers notify the user who dispatched the message. |
 | Workspaces | Stage change e-mails stay. A notification to the same recipients is an additional channel in the backend. |
-| Dashboard | A widget listing the latest notifications could follow. |
+| Dashboard | Unchanged. A widget listing the latest notifications is a follow-up idea, see section 15. |
 
 ## 12. Steps
 
@@ -248,3 +248,6 @@ Ideas beyond the first version, not part of the prototype.
   - Match an address to the backend user with that e-mail address, so that user gets the notification as well.
   - Replace address settings by settings naming backend users or groups. The e-mail is then sent to the address
     in the user's record, so recipients are maintained in one place for both channels.
+- **Dashboard widget:** a widget listing the latest notifications of the current user, with settings for the
+  number shown and for unread ones only, for users who start on the dashboard. Drafted as the OpenSpec change
+  [`add-notifications-dashboard-widget`](../openspec/changes/add-notifications-dashboard-widget/).
