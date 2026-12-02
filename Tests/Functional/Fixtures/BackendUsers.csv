@@ -1,16 +1,16 @@
-"be_users",,,,,,,,,
-,"uid","pid","username","admin","usergroup","disable","deleted","starttime","endtime"
-,1,0,"admin-one",1,"",0,0,0,0
-,2,0,"admin-two",1,"",0,0,0,0
-,3,0,"editor",0,"2",0,0,0,0
-,5,0,"editor-disabled",0,"2",1,0,0,0
-,6,0,"editor-deleted",0,"2",0,1,0,0
-,7,0,"editor-not-yet",0,"2",0,0,2145916800,0
-,8,0,"editor-subgroup",0,"4",0,0,0,0
-,9,0,"editor-expired",0,"2",0,0,0,946684800
-,10,0,"editor-other",0,"",0,0,0,0
-,11,0,"admin-disabled",1,"",1,0,0,0
-"be_groups",,,,,,,,,
-,"uid","pid","title","subgroup",,,,,
-,2,0,"Editors","",,,,,
-,4,0,"Senior editors","2",,,,,
+"be_users",,,,,,,,,,
+,"uid","pid","username","admin","usergroup","disable","deleted","starttime","endtime","lang"
+,1,0,"admin-one",1,"",0,0,0,0,"default"
+,2,0,"admin-two",1,"",0,0,0,0,"default"
+,3,0,"editor",0,"2",0,0,0,0,"de"
+,5,0,"editor-disabled",0,"2",1,0,0,0,"default"
+,6,0,"editor-deleted",0,"2",0,1,0,0,"default"
+,7,0,"editor-not-yet",0,"2",0,0,2145916800,0,"default"
+,8,0,"editor-subgroup",0,"4",0,0,0,0,"default"
+,9,0,"editor-expired",0,"2",0,0,0,946684800,"default"
+,10,0,"editor-other",0,"",0,0,0,0,"default"
+,11,0,"admin-disabled",1,"",1,0,0,0,"default"
+"be_groups",,,,,,,,,,
+,"uid","pid","title","subgroup",,,,,,
+,2,0,"Editors","",,,,,,
+,4,0,"Senior editors","2",,,,,,

@@ -129,6 +129,13 @@ and returns the default when the reference does not resolve. Plain text such as 
 comes back unchanged (content spec). Escaping is left to the output: Fluid and Lit escape by default; no
 `format.raw` and no `unsafeHTML`.
 
+A sprintf label whose placeholders the arguments do not fill makes `label()` throw a `\ValueError`; the renderer
+then shows the label without arguments, so one faulty sender cannot break the whole list.
+
+The extension's own labels use the translation domain notation (`notifications.messages:…`), as the core does since
+14.0, in PHP, `ext_conf_template.txt`, templates and JavaScript. `LLL:EXT:` remains for test fixtures outside
+`Resources/Private/Language/`, and as a notation senders may still use.
+
 ### D7 Toolbar item, AJAX controller and web component
 
 - `NotificationCenterToolbarItem` implements `ToolbarItemInterface` and `RequestAwareToolbarItemInterface`, is
@@ -146,10 +153,10 @@ comes back unchanged (content spec). Escaping is left to the output: Fluid and L
 
 ### D8 Action access by route existence and security voters
 
-An action is offered only when `Router::hasRoute()` knows the route and, for a route belonging to a module, the
-reading user is granted the module: `AuthorizationCheckerInterface::isGranted(Scope::ACCESS, $module)`, the
-security voters of `Feature-111236`. A route without a module (e.g. `record_edit`) is offered; the target checks
-its own permissions, as it does for any link.
+An action is offered only when `Router::hasRoute()` knows the route and, for a route belonging to a module (its
+route option `module`), the reading user is granted the module: `ModuleProvider::accessGranted($identifier, $user)`,
+which asks the security voters of `Feature-111236` for any given user, not only the authenticated principal. A route
+without a module (e.g. `record_edit`) is offered; the target checks its own permissions, as it does for any link.
 
 ### D9 Badge updates: update signal and periodic refresh
 

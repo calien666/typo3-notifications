@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="en">
+  <file id="f1">
+    <unit id="test.title">
+      <segment>
+        <source>Import finished</source>
+      </segment>
+    </unit>
+    <unit id="test.created">
+      <segment>
+        <source>%d records created, %d failed</source>
+      </segment>
+    </unit>
+    <unit id="test.positional">
+      <segment>
+        <source>%2$s before %1$s</source>
+      </segment>
+    </unit>
+    <unit id="test.icu">
+      <segment>
+        <source>{count, plural, one {# record} other {# records}}</source>
+      </segment>
+    </unit>
+  </file>
+</xliff>

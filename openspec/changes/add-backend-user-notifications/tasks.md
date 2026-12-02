@@ -51,13 +51,13 @@
 
 ## 5. Content rendering
 
-- [ ] 5.1 Implement the rendering of title and message with `LanguageService::label()` for a given backend user,
+- [x] 5.1 Implement the rendering of title and message with `LanguageService::label()` for a given backend user,
   and verify the content spec scenarios for both label notations, sprintf and ICU arguments, plain text with a
   colon and unresolvable references with functional tests
-- [ ] 5.2 Implement action resolution with `Router::hasRoute()`, module access through the security voters and
+- [x] 5.2 Implement action resolution with `Router::hasRoute()`, module access through the security voters and
   the URI built for the reading user, and verify the "Unavailable actions are hidden" scenarios with functional
   tests
-- [ ] 5.3 Add the XLIFF 2.0 label file `Resources/Private/Language/messages.xlf` with the labels used so far, and
+- [x] 5.3 Add the XLIFF 2.0 label file `Resources/Private/Language/messages.xlf` with the labels used so far, and
   verify it with the `checkIntegrityXliff` suite
 
 ## 6. Delivery

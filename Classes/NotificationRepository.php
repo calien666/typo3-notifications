@@ -9,6 +9,7 @@ use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Symfony\Component\Uid\Uuid;
 use TYPO3\CMS\Core\Database\Connection;
 use TYPO3\CMS\Core\Database\ConnectionPool;
+use TYPO3\CMS\Core\Type\ContextualFeedbackSeverity;
 
 /**
  * Storage of notifications in the table tx_notifications_notification, one row per recipient.
@@ -18,6 +19,21 @@ final readonly class NotificationRepository
     public function __construct(
         private ConnectionPool $connectionPool,
     ) {}
+
+    public function findOneForUser(string $uuid, int $userId): ?StoredNotification
+    {
+        $queryBuilder = $this->connectionPool->getQueryBuilderForTable('tx_notifications_notification');
+        $row = $queryBuilder
+            ->select('*')
+            ->from('tx_notifications_notification')
+            ->where(
+                $queryBuilder->expr()->eq('uuid', $queryBuilder->createNamedParameter($uuid)),
+                $queryBuilder->expr()->eq('userid', $queryBuilder->createNamedParameter($userId, Connection::PARAM_INT))
+            )
+            ->executeQuery()
+            ->fetchAssociative();
+        return $row === false ? null : $this->createFromRow($row);
+    }
 
     /**
      * Stores the notification for each user. With a key, a user's unread notification with the same key is updated
@@ -142,5 +158,33 @@ final readonly class NotificationRepository
     private function encodeActionArguments(Notification $notification): string
     {
         return json_encode($notification->action->parameters ?? [], JSON_THROW_ON_ERROR | JSON_FORCE_OBJECT);
+    }
+
+    /**
+     * @param array<string, mixed> $row
+     */
+    private function createFromRow(array $row): StoredNotification
+    {
+        $arguments = json_decode((string)($row['arguments'] ?? ''), true) ?? [];
+        $actionParameters = json_decode((string)($row['action_arguments'] ?? ''), true) ?? [];
+        return new StoredNotification(
+            uuid: (string)$row['uuid'],
+            userId: (int)$row['userid'],
+            severity: ContextualFeedbackSeverity::tryFrom((int)$row['severity']) ?? ContextualFeedbackSeverity::INFO,
+            title: (string)$row['title'],
+            message: (string)$row['message'],
+            arguments: is_array($arguments) ? $arguments : [],
+            actionRoute: (string)$row['action_route'],
+            actionParameters: is_array($actionParameters) ? $actionParameters : [],
+            actionLabel: (string)$row['action_label'],
+            origin: (string)$row['origin'],
+            key: (string)$row['dedup_key'],
+            occurrences: (int)$row['occurrences'],
+            created: (int)$row['created'],
+            occurred: (int)$row['occurred'],
+            delivered: (int)$row['delivered'],
+            readTime: (int)$row['read_time'],
+            expires: (int)$row['expires'],
+        );
     }
 }
