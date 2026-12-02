@@ -36,5 +36,75 @@
         <source>%d unread notifications</source>
       </segment>
     </unit>
+    <unit id="center.empty">
+      <segment>
+        <source>No notifications</source>
+      </segment>
+    </unit>
+    <unit id="center.markAllRead">
+      <segment>
+        <source>Mark all as read</source>
+      </segment>
+    </unit>
+    <unit id="center.deleteRead">
+      <segment>
+        <source>Delete read</source>
+      </segment>
+    </unit>
+    <unit id="center.loadMore">
+      <segment>
+        <source>Show older notifications</source>
+      </segment>
+    </unit>
+    <unit id="item.unread">
+      <segment>
+        <source>Unread</source>
+      </segment>
+    </unit>
+    <unit id="item.markRead">
+      <segment>
+        <source>Mark as read</source>
+      </segment>
+    </unit>
+    <unit id="item.markUnread">
+      <segment>
+        <source>Mark as unread</source>
+      </segment>
+    </unit>
+    <unit id="item.delete">
+      <segment>
+        <source>Delete</source>
+      </segment>
+    </unit>
+    <unit id="item.occurredRepeatedly">
+      <segment>
+        <source>%d times, last at %s</source>
+      </segment>
+    </unit>
+    <unit id="severity.notice">
+      <segment>
+        <source>Notice</source>
+      </segment>
+    </unit>
+    <unit id="severity.info">
+      <segment>
+        <source>Information</source>
+      </segment>
+    </unit>
+    <unit id="severity.ok">
+      <segment>
+        <source>Success</source>
+      </segment>
+    </unit>
+    <unit id="severity.warning">
+      <segment>
+        <source>Warning</source>
+      </segment>
+    </unit>
+    <unit id="severity.error">
+      <segment>
+        <source>Error</source>
+      </segment>
+    </unit>
   </file>
 </xliff>

@@ -9,7 +9,7 @@
   `phpstanGenerateBaseline`, `cgl`, `lintPhp`, `checkBom`, `checkExceptionCodes` and `composerValidate` to
   `runTests.sh`, derived from the core runner, with their configuration files, and verify each suite runs and
   fails on a planted violation
-- [ ] 1.3 Add the suites `npmInstall`, `lintJs` and `buildJs` with `Build/package.json` and `Build/tsconfig.json`
+- [x] 1.3 Add the suites `npmInstall`, `lintJs` and `buildJs` with `Build/package.json` and `Build/tsconfig.json`
   for a `tsc` 1:1 build, and verify `buildJs` emits an empty build without errors
 - [x] 1.4 Add a Playwright acceptance suite (`e2e`, `e2e-prepare`) against a TYPO3 v15 composer instance built by
   the runner, and verify the login and a backend smoke test pass
@@ -80,14 +80,14 @@
 
 ## 8. Notification center frontend
 
-- [ ] 8.1 Implement the Lit web component for the dropdown (list, paging, marking, deleting, empty state, unread
+- [x] 8.1 Implement the Lit web component for the dropdown (list, paging, marking, deleting, empty state, unread
   marker, keyboard use and text alternatives), registered in `Configuration/JavaScriptModules.php`, and verify
   `lintJs` and `buildJs` pass
-- [ ] 8.2 Refresh the count on the update event and on the configured interval, and verify with an acceptance
+- [x] 8.2 Refresh the count on the update event and on the configured interval, and verify with an acceptance
   test that a notification sent from the command line appears in the count without a page load
-- [ ] 8.3 Verify the center spec scenarios that need a browser (toast, count, list, marking, action, screen reader
+- [x] 8.3 Verify the center spec scenarios that need a browser (toast, count, list, marking, action, screen reader
   text of the badge) with acceptance tests
-- [ ] 8.4 Document the notification center for editors in `README.md`, and verify the described steps against the
+- [x] 8.4 Document the notification center for editors in `README.md`, and verify the described steps against the
   acceptance tests
 
 ## 9. Lifecycle

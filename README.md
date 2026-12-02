@@ -10,13 +10,34 @@ Feature Unit, and an extension to try it out before anything is proposed as a co
 
 ## Status
 
-Concept phase. The concept is drafted in [Concept/](Concept/README.md); there is no usable code yet.
+Prototype. The concept is drafted in [Concept/](Concept/README.md), the specification of the prototype in
+[openspec/](openspec/changes/add-backend-user-notifications/).
 
 ## Background
 
 - Forge issue: [#111694](https://forge.typo3.org/issues/111694)
 - First core patch and its review, which led to this repository:
   [review.typo3.org/c/Packages/TYPO3.CMS/+/98259](https://review.typo3.org/c/Packages/TYPO3.CMS/+/98259)
+
+## Using the notification center
+
+New notifications appear as a short message in the corner of the backend the next time you open a page or a module.
+They stay in the notification center, so you can read them again later.
+
+1. Click the bell in the toolbar. The number on it counts your unread notifications.
+2. The list shows your notifications, the most recent first. Unread ones are marked **Unread**. A notification that
+   occurred several times shows how often, and when it last occurred.
+3. Click the link of a notification to open what it is about, for example a record or a module. This marks it as
+   read.
+4. Use **Mark as read** or **Mark as unread** on a notification, or **Mark all as read** at the top.
+5. Use **Delete** to remove a notification, or **Delete read** at the top to remove all read ones.
+
+Good to know:
+
+- Only you see your notifications, administrators included.
+- Notifications are removed automatically after some time, by default 30 days after they last occurred.
+- With several new notifications at once, the five most recent ones get their own message, and one more message
+  counts the rest.
 
 ## Requirements
 
