@@ -118,7 +118,9 @@ Once the user has read or deleted it, the next occurrence creates a new notifica
 Without a key, every call creates a notification of its own. The key applies per recipient, so a group
 notification (section 7) is deduplicated for each member separately.
 
-<!-- @todo decide whether a raised severity (warning to error) should show a toast again. -->
+A raised severity is new information: when the new occurrence has a higher severity than the stored one (e.g. a
+warning becomes an error), the notification is announced with a toast again. The same or a lower severity stays
+silent.
 
 ### 5.2 Action
 
