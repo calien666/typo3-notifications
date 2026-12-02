@@ -27,16 +27,16 @@
 
 ## 3. Sending
 
-- [ ] 3.1 Implement the `Notification`, `Recipients` and `BackendRouteAction` value objects with their
+- [x] 3.1 Implement the `Notification`, `Recipients` and `BackendRouteAction` value objects with their
   validation exceptions, and verify valid and invalid construction with unit tests (sending spec: "Invalid
   notifications are rejected")
-- [ ] 3.2 Implement recipient resolution for users, groups (through `GroupResolver`) and administrators,
+- [x] 3.2 Implement recipient resolution for users, groups (through `GroupResolver`) and administrators,
   skipping inactive users and de-duplicating uids, and verify every recipient scenario of the sending spec with
   functional tests
-- [ ] 3.3 Implement `NotificationService::notify()` with `BeforeNotificationIsSentEvent`, storing one row per
+- [x] 3.3 Implement `NotificationService::notify()` with `BeforeNotificationIsSentEvent`, storing one row per
   recipient and returning the uuids, and verify the sending spec scenarios with functional tests, including one
   that sends from a console command without a backend user
-- [ ] 3.4 Document the sending API, recipients and the event in `DEVELOPER.md`, and verify its code examples
+- [x] 3.4 Document the sending API, recipients and the event in `DEVELOPER.md`, and verify its code examples
   against the implemented signatures
 
 ## 4. Deduplication

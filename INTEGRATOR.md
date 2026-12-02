@@ -1,6 +1,7 @@
 # Notifications: integration
 
-How to install and configure the notifications for TYPO3 backend users.
+How to install and configure the notifications for TYPO3 backend users. For the API used by extensions, see
+[DEVELOPER.md](DEVELOPER.md).
 
 ## Installation
 
