@@ -45,7 +45,18 @@ The extension uses its own names, so it cannot clash with the core. Each has exa
 | Labels | `notifications.messages` | `backend.notifications` |
 | Configuration | `$GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['notifications']` | `$GLOBALS['TYPO3_CONF_VARS']['BE']['notifications']` |
 
-Below the namespace root, the class structure is identical, so the move is a namespace replacement. The core
+Below the namespace root, the class structure is identical, so the move is a namespace replacement:
+
+| Sub-namespace | Holds | In the core |
+| :--- | :--- | :--- |
+| (root) | `Notification`, `Recipients`, `BackendRouteAction`, `NotificationService`, `NotificationRepository`, `RecipientResolver`, `StoredNotification` | unchanged |
+| `Center` | `NotificationCenter` and its page DTOs | unchanged |
+| `Configuration` | configuration object and factory | reads `BE/notifications` instead of the extension configuration |
+| `Controller` | AJAX and open-route endpoints | unchanged |
+| `Delivery` | `NotificationAnnouncer`, `NotificationCenterSignal` | unchanged |
+| `Event`, `Exception` | `BeforeNotificationIsSentEvent`, exceptions | unchanged |
+| `Hook` | `UpdateSignalHook`, `DataHandlerHook` | replaced by a `case` in `BackendUtility::getUpdateSignalDetails()` and a direct call where DataHandler deletes a backend user |
+| `Middleware`, `Rendering`, `ToolbarItems` | delivery middleware, renderer, toolbar item | unchanged | The core
 `@typo3/backend/notification.js` is the existing toast module; the new modules live in a `notification/` folder
 next to it and do not replace it.
 

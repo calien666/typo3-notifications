@@ -104,12 +104,12 @@
 
 ## 10. Integration
 
-- [ ] 10.1 Run `cgl -n`, `lintPhp`, `phpstan`, `unit`, `checkBom`, `checkExceptionCodes`,
+- [x] 10.1 Run `cgl -n`, `lintPhp`, `phpstan`, `unit`, `checkBom`, `checkExceptionCodes`,
   `checkTestMethodsPrefix` and `checkIntegrityXliff`, and verify all pass
-- [ ] 10.2 Run `functional` on sqlite, mariadb, mysql and postgres with PHP 8.5, and verify all pass without
+- [x] 10.2 Run `functional` on sqlite, mariadb, mysql and postgres with PHP 8.5, and verify all pass without
   deprecations
-- [ ] 10.3 Run the acceptance suite, and verify all journeys pass
-- [ ] 10.4 Verify that the design's mapping table (D1) matches every name used in the code, so the core move stays
+- [x] 10.3 Run the acceptance suite, and verify all journeys pass
+- [x] 10.4 Verify that the design's mapping table (D1) matches every name used in the code, so the core move stays
   a rename
 
 ## Workflow follow-up
